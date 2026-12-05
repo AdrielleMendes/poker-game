@@ -27,11 +27,11 @@ class PokerFacade:
 
     def listar_partidas_disponiveis(self):
         partidas_abertas = []
-        for p in self.patidas:
-            if p.get("status") == "aberta!":
+        for p in self.partidas:
+            if p.get("status") == "aberta":
                 partidas_abertas.append({
                     "id": p.get("id"),
-                    "quabtidade_jogadores": len(p.get("jogador_ids", [])),
+                    "quantidade_jogadores": len(p.get("jogadores_ids", [])),
                     "limite_maximo": p.get("limite_maximo", 8)
                 })
         return partidas_abertas
