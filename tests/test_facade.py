@@ -12,9 +12,9 @@ class TestPokerFacade(unittest.TestCase):
         )
 
         self.assertTrue(resultado["sucesso"])
-        self.assertEqual(resultado["Jogador"]["id"], 1)
-        self.assertEqual(resultado["Jogador"]["nome"], "Jogador 1")
-        self.assertEqual(resultado["Jogador"]["email"], "jogador1@example.com")
+        self.assertEqual(resultado["jogador"]["id"], 1)
+        self.assertEqual(resultado["jogador"]["nome"], "Jogador 1")
+        self.assertEqual(resultado["jogador"]["email"], "jogador1@example.com")
         self.assertEqual(len(facade.jogadores), 1) 
 
     def test_cadastrar_jogador_campos_obrigatorios_vazios(self):
@@ -46,7 +46,7 @@ class TestPokerFacade(unittest.TestCase):
 
     def test_listar_partidas_disponiveis(self):
         facade = PokerFacade()
-        facade.partida = [
+        facade.partidas = [
             {"id": 1, "status": "aberta", "jogadores_ids": [101, 102], "limite_maximo": 6},
             {"id": 2, "status": "iniciada", "jogadores_ids": [103, 104, 105], "limite_maximo": 8},
             {"id": 3, "status": "aberta", "jogadores_ids": [106], "limite_maximo": 4},
@@ -74,8 +74,8 @@ class TestPokerFacade(unittest.TestCase):
         self.assertEqual(resultado["idPartida"], 1)
         self.assertEqual(partida["status"], "iniciada")
         self.assertEqual(chamou_callback, [1])
-        self.assertEqual(len(resultado["cartas"][10]), 2)
-        self.assertEqual(len(resultado["cartas"][20]), 2)
+        self.assertEqual(len(resultado["cartas"]["distribuicao"][10]), 2)
+        self.assertEqual(len(resultado["cartas"]["distribuicao"][20]), 2)
 
     def test_fachada_bloqueia_solicitante_nao_criador(self):
         partida = {"id": 1, "id_criador": 10, "status": "aberta"}
