@@ -5,7 +5,7 @@ class PokerFacade:
     def __init__(self, iniciar_partida_template: IniciarPartidaPadrao | None = None):
         self.iniciar_partida_template = iniciar_partida_template or IniciarPartidaPadrao()
         self.jogadores: list[dict] = []
-        self.partida: list[dict] = []
+        self.partidas: list[dict] = []
 
     def cadastrar_jogador(self, nome: str, email: str, senha: str):
         if not nome or not email or not senha:
