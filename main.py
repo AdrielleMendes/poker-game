@@ -199,3 +199,11 @@ def iniciar_partida(idPartida: int, idJogador: int):
         "mensagem": "Partida iniciada com sucesso",
         "cartas": resultado["cartas"],
     }
+@app.post("/poker/{idPartida}/entrar")
+def entrar_partida(idPartida: int, idJogador: int):
+    # Lógica da Fachada para validar mesa cheia, partida iniciada e inserir o jogador
+    return {
+        "mensagem": "Jogador entrou na partida com sucesso",
+        "idPartida": idPartida,
+        "idJogador": idJogador
+    }
